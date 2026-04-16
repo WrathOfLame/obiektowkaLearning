@@ -1,0 +1,18 @@
+using System;
+class HelloWorld {
+    delegate int Operacja(int num);
+    static int Podwuj(int num) => num*2;
+    static int Dodaj5(int num) =>num + 5;
+    
+  static void Main() {
+      Console.Write("Podaj pierwsza liczbe");
+      int num = int.Parse(Console.ReadLine());
+      Console.Write("Wybierz opcje: 1 Podwuj 2 Dodaj 5");
+      string wybor = Console.ReadLine();
+      Operacja op = wybor switch{
+          "1" => Podwuj,
+          "2" => Dodaj5
+      };
+      Console.WriteLine($"Wynik: {op(num)}");
+  }
+}

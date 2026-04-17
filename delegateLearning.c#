@@ -11,7 +11,8 @@ class HelloWorld {
       string wybor = Console.ReadLine();
       Operacja op = wybor switch{
           "1" => Podwuj,
-          "2" => Dodaj5
+          "2" => Dodaj5,
+          _ => throw new ArgumentException("Nieprawidłowy wybór opracji")  
       };
       Console.WriteLine($"Wynik: {op(num)}");
   }
